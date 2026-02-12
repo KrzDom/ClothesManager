@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="{% static 'frontend/base.css' %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <div class="container">
+        {% for category, items in category_lists.items %}
+    <h2>
+        {{ category }}
+    </h2>
+    <ul class="two-columns">
+        {% for item in items %} 
+        <li>
+            {{ item.id }} - {{ item }} - {{ item.wear_set.all|length }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endfor %}
+    </div>
+    <div class="container buttoncontainer">
+        <a href="/barcodes/" class="btn">
+    Show Barcodes
+</a>
+
+    </div>
+    <div class="container buttoncontainer"> <button>
+        If you press me, nothing will happen!
+    </button> 
+    <button>
+        Print Today's Entries
+    </button>
+    <button>
+        Print Yesteday's Entries 
+    </button>
+
+</div>
+    
+
+    
+</body>
+</html>
